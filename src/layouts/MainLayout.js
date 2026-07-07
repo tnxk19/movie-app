@@ -5,6 +5,7 @@ import { Box, Container } from "@mui/material";
 import { Outlet } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
+import FooterBar from "../components/FooterBar";
 
 function MainLayout() {
   return (
@@ -20,6 +21,8 @@ function MainLayout() {
       >
         <Outlet />
       </Container>
+
+      <FooterBar />
     </Box>
   );
 }

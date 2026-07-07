@@ -1,5 +1,5 @@
 import React from "react";
-import { AppBar, Toolbar, Typography, Box, Button, Badge } from "@mui/material";
+import { AppBar,Avatar, Toolbar, Typography, Box, Button, Badge } from "@mui/material";
 
 import FavoriteIcon from "@mui/icons-material/Favorite";
 
@@ -54,11 +54,10 @@ function Navbar() {
               width: 42,
               height: 42,
               borderRadius: "50%",
-              background: "linear-gradient(135deg, #7c4dff, #00e5ff)",
               fontSize: 22,
             }}
           >
-            🎬
+            <Avatar alt="avatar" src="../ezlogo.png" />
           </Box>
 
           <Typography
@@ -70,7 +69,7 @@ function Navbar() {
               color: "transparent",
             }}
           >
-            MovieHub
+            EZMovie
           </Typography>
         </Box>
 
