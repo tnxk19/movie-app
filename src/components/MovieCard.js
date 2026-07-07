@@ -33,16 +33,23 @@ function MovieCard({ movie }) {
         display: "flex",
         flexDirection: "column",
         height: "100%",
-        borderRadius: 3,
+        borderRadius: 1,
         position: "relative",
-        overflow: "visible",
+        overflow: "hidden",
+        border: "1px solid rgba(255,255,255,0.08)",
+        boxShadow: "0 18px 45px rgba(0,0,0,0.24)",
+        transition: "transform 0.2s ease, box-shadow 0.2s ease",
+        "&:hover": {
+          transform: "translateY(-6px)",
+          boxShadow: "0 24px 60px rgba(0,0,0,0.32)",
+        },
       }}
     >
       <Box
         sx={{
           position: "absolute",
-          top: 8,
-          right: 8,
+          top: 10,
+          right: 10,
           zIndex: 2,
         }}
       >
@@ -51,12 +58,12 @@ function MovieCard({ movie }) {
           color={favorite ? "error" : "primary"}
           onClick={handleFavoriteClick}
           sx={{
-            minWidth: 36,
-            width: 36,
-            height: 36,
+            minWidth: 40,
+            width: 40,
+            height: 40,
             p: 0,
             borderRadius: "50%",
-            boxShadow: 3,
+            boxShadow: 4,
           }}
           aria-label={favorite ? "Remove from favorites" : "Add to favorites"}
         >
@@ -64,7 +71,6 @@ function MovieCard({ movie }) {
         </Button>
       </Box>
 
-      {/* Poster */}
       <CardMedia
         component="img"
         image={`${IMAGE_URL}${movie.poster_path}`}
@@ -72,18 +78,19 @@ function MovieCard({ movie }) {
         sx={{
           aspectRatio: "2 / 3",
           objectFit: "cover",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
         }}
       />
 
-      {/* Content */}
       <CardContent
         sx={{
           flexGrow: 1,
           display: "flex",
           flexDirection: "column",
+          bgcolor: "rgba(255,255,255,0.03)",
         }}
       >
-        <Typography variant="h6" noWrap>
+        <Typography variant="h6" noWrap sx={{ fontWeight: 700 }}>
           {movie.title}
         </Typography>
 
@@ -96,12 +103,10 @@ function MovieCard({ movie }) {
             mb: 2,
           }}
         >
-          {/* Year */}
           <Typography variant="body2" color="text.secondary">
             {movie.release_date?.split("-")[0]}
           </Typography>
 
-          {/* Rating */}
           <Box
             sx={{
               display: "flex",
@@ -122,13 +127,16 @@ function MovieCard({ movie }) {
           </Box>
         </Box>
 
-        {/* Đẩy button xuống cuối */}
         <Box mt="auto">
           <Button
             fullWidth
             variant="contained"
             component={Link}
             to={`/movies/${movie.id}`}
+            sx={{
+              background: "linear-gradient(90deg, #7c4dff, #00e5ff)",
+              boxShadow: "0 10px 24px rgba(0, 229, 255, 0.2)",
+            }}
           >
             View Details
           </Button>

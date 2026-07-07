@@ -16,15 +16,23 @@ function FavoritePage() {
 
   if (favorites.length === 0) {
     return (
-      <Box textAlign="center" py={10}>
+      <Box
+        textAlign="center"
+        py={10}
+        sx={{
+          border: "1px solid rgba(255,255,255,0.12)",
+          borderRadius: 4,
+          background: "rgba(255,255,255,0.03)",
+        }}
+      >
         <FavoriteBorderIcon
           sx={{
             fontSize: 80,
-            color: "gray",
+            color: "primary.light",
           }}
         />
 
-        <Typography variant="h4" mt={2}>
+        <Typography variant="h4" mt={2} fontWeight={700}>
           No favorite movies
         </Typography>
 
@@ -41,15 +49,22 @@ function FavoritePage() {
 
   return (
     <Box sx={{ mt: 3 }}>
-      <Typography
-        variant="h4"
+      <Box
         sx={{
-          mb: 5,
-          fontWeight: "bold",
+          mb: 4,
+          p: { xs: 3, md: 4 },
+          borderRadius: 4,
+          background: "linear-gradient(90deg, rgba(255, 82, 82, 0.16), rgba(124, 77, 255, 0.16))",
+          border: "1px solid rgba(255,255,255,0.12)",
         }}
       >
-        ❤️ Favorite Movies
-      </Typography>
+        <Typography variant="h4" fontWeight={800}>
+          ❤️ Favorite Movies
+        </Typography>
+        <Typography color="text.secondary" mt={1}>
+          Your curated watchlist, ready whenever you are.
+        </Typography>
+      </Box>
 
       <Box sx={{ mt: 2 }}>
         <MovieGrid movies={favorites} />

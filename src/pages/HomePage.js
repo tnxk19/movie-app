@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 
-import { Box, Grid, Button, useMediaQuery } from "@mui/material";
+import { Box, Grid, Button, useMediaQuery, Typography } from "@mui/material";
 
 import FilterListIcon from "@mui/icons-material/FilterList";
 import { useTheme } from "@mui/material/styles";
@@ -113,6 +113,24 @@ function HomePage() {
 
   return (
     <Box sx={{ mt: 3 }}>
+      <Box
+        sx={{
+          mb: 4,
+          p: { xs: 3, md: 4 },
+          borderRadius: 1,
+          background: "linear-gradient(90deg, rgba(124,77,255,0.18), rgba(0,229,255,0.12))",
+          border: "1px solid rgba(255,255,255,0.12)",
+          boxShadow: "0 20px 40px rgba(0,0,0,0.25)",
+        }}
+      >
+        <Typography variant="h4" fontWeight={800} mb={1}>
+          Find your next favorite movie
+        </Typography>
+        <Typography color="text.secondary">
+          Explore trending films, filter by genre, and save the ones you love.
+        </Typography>
+      </Box>
+
       {/* MOBILE FILTER BUTTON */}
 
       {isMobile && (

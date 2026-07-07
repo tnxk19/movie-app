@@ -8,8 +8,7 @@ import Navbar from "../components/Navbar";
 
 function MainLayout() {
   return (
-    <Box>
-
+    <Box sx={{ minHeight: "100vh", pb: 6 }}>
       <Navbar />
 
       <Container
@@ -21,7 +20,6 @@ function MainLayout() {
       >
         <Outlet />
       </Container>
-
     </Box>
   );
 }

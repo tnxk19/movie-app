@@ -18,39 +18,72 @@ function Navbar() {
       replace: location.pathname === "/",
     });
 
-    // Xóa toàn bộ query params
     window.history.replaceState({}, "", "/");
 
-    // Reload Home để state trở về mặc định
     if (location.pathname === "/") {
       window.location.reload();
     }
   };
 
   return (
-    <AppBar position="sticky">
-      <Toolbar>
-        {/* LOGO */}
-
-        <Typography
-          variant="h5"
+    <AppBar
+      position="sticky"
+      elevation={0}
+      sx={{
+        background: "rgba(8, 12, 31, 0.86)",
+        backdropFilter: "blur(16px)",
+        borderBottom: "1px solid rgba(255,255,255,0.12)",
+      }}
+    >
+      <Toolbar sx={{ minHeight: { xs: 72, sm: 80 } }}>
+        <Box
           onClick={handleGoHome}
           sx={{
-            color: "white",
-            textDecoration: "none",
+            display: "flex",
+            alignItems: "center",
+            gap: 1,
             flexGrow: 1,
-            fontWeight: 700,
             cursor: "pointer",
             userSelect: "none",
           }}
         >
-          🎬 MovieHub
-        </Typography>
+          <Box
+            sx={{
+              display: "grid",
+              placeItems: "center",
+              width: 42,
+              height: 42,
+              borderRadius: "50%",
+              background: "linear-gradient(135deg, #7c4dff, #00e5ff)",
+              fontSize: 22,
+            }}
+          >
+            🎬
+          </Box>
 
-        {/* MENU */}
+          <Typography
+            variant="h5"
+            sx={{
+              fontWeight: 800,
+              background: "linear-gradient(90deg, #ffffff, #b8c4ff)",
+              WebkitBackgroundClip: "text",
+              color: "transparent",
+            }}
+          >
+            MovieHub
+          </Typography>
+        </Box>
 
         <Box display="flex" gap={1}>
-          <Button color="inherit" onClick={handleGoHome}>
+          <Button
+            color="inherit"
+            onClick={handleGoHome}
+            sx={{
+              borderRadius: 999,
+              px: 2,
+              "&:hover": { backgroundColor: "rgba(255,255,255,0.12)" },
+            }}
+          >
             Home
           </Button>
 
@@ -63,6 +96,11 @@ function Navbar() {
                 <FavoriteIcon />
               </Badge>
             }
+            sx={{
+              borderRadius: 999,
+              px: 2,
+              "&:hover": { backgroundColor: "rgba(255,255,255,0.12)" },
+            }}
           >
             Favorites
           </Button>
